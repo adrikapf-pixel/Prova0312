@@ -10,8 +10,9 @@ class SalaDAO:
     @staticmethod
     def salvar(sala):
         db.session.add(sala)
+        db.session.commit()
 
-    # READ (todos)
+          # READ (todos)
     @staticmethod
     def listar():
         return Sala.query.all()
