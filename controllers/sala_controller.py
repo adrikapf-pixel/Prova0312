@@ -7,12 +7,24 @@ from models.sala import Sala
 from dao.sala_dao import SalaDAO
 
 sala_bp = Blueprint("sala", __name__)
+@sala_bp.before_request
+def proteger_rotas():
+    if "usuario_id" not in session:  # mesma chave usada no login
+        flash("Você precisa estar logado para acessar esta página.")
+        return redirect(url_for("auth.login"))
+
 
 
 # ===== ITEM 5 ========================================================
 # Hoje qualquer pessoa abre as paginas deste Blueprint sem entrar no
 # sistema. Escreva aqui a protecao, em um ponto so.
 # =====================================================================
+sala_bp = Blueprint("sala", __name__)
+@sala_bp.before_request
+def proteger_rotas():
+    if "usuario_id" not in session:  # mesma chave usada no login
+        flash("Você precisa estar logado para acessar esta página.")
+        return redirect(url_for("auth.login"))
 
 
 # Listagem (GET) e cadastro (POST) na mesma rota
