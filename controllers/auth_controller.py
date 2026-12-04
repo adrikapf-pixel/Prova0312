@@ -1,5 +1,6 @@
 # Controller de autenticacao - entrar, criar conta e sair.
 # Estas rotas ficam FORA da protecao: sem elas ninguem entraria.
+
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask import session
 from werkzeug.security import check_password_hash
@@ -46,12 +47,3 @@ def cadastro():
 def sair():
     session.clear()
     return redirect(url_for("auth.login"))
-
-7- @api_bp.route("/palestrantes/<int:id>", methods=["GET"])
-def buscar_palestrante(id):
-    palestrante = PalestranteDAO.buscar_por_id(id)
-    if palestrante:
-        return jsonify(palestrante.para_dicionario())
-    else:
-        return jsonify({"erro": "Palestrante nao encontrado."}), 404
-
