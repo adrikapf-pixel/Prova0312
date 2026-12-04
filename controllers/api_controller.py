@@ -34,6 +34,14 @@ def listar():
 # Escreva aqui a rota GET /api/salas/<id>, que devolve UM registro.
 # Se o id nao existir, a resposta e 404 com {"erro": "Sala nao encontrada."}.
 # =====================================================================
+@api_bp.route("/salas/<int:id>", methods=["GET"])
+def buscar_sala(id):
+    sala = SalaDAO.buscar_por_id(id)
+    if sala:
+        return jsonify(sala.para_dicionario())
+    else:
+        return jsonify({"erro": "Sala nao encontrada."}), 404
+
 
 
 # ===== ITEM 9 ========================================================
@@ -41,3 +49,11 @@ def listar():
 # Sucesso: 204, sem corpo. Se o id nao existir: 404 com
 # {"erro": "Sala nao encontrada."}.
 # =====================================================================
+@api_bp.route("/salas/<int:id>", methods=["DELETE"])
+def deletar_sala(id):
+    sala = SalaDAO.buscar_por_id(id)
+    if sala:
+        SalaDAO.excluir(sala)
+        return '', 204  # sucesso, sem conteúdo no corpo
+    else:
+        return jsonify({"erro": "Sala nao encontrada."}), 404
